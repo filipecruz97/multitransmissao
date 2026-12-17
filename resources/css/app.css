@@ -1,0 +1,149 @@
+@import '@fontsource/barlow-condensed/300.css';
+@import '@fontsource/barlow-condensed/300-italic.css';
+@import '@fontsource/barlow-condensed/400.css';
+@import '@fontsource/barlow-condensed/500.css';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource/barlow-condensed/900.css';
+@import '@fontsource/roboto-slab/700.css';
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Barlow Condensed', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Barlow Condensed', ui-sans-serif, system-ui, sans-serif;
+    --font-slab: 'Roboto Slab', Georgia, serif;
+
+    --color-brand-red: #E72326;
+    --color-brand-red-bright: #FF1A1E;
+    --color-brand-red-dark: #BE191C;
+    --color-obsidian: #121B1D;
+    --color-obsidian-light: #1A2629;
+    --color-pitch: #111111;
+    --color-footer: #232225;
+    --color-slate-nav: #3F444B;
+    --color-muted-light: #D6D6D8;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        font-family: var(--font-sans);
+        color: var(--color-obsidian);
+        background-color: #FFFFFF;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+/* Template primary CTA button (exact match to mikesautobodynorth.com: #E72326, 3px radius, Barlow Condensed 600 22px) */
+.btn-template {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    background-color: var(--color-brand-red);
+    color: #FFFFFF;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1;
+    padding: 0.95rem 2.5rem;
+    border-radius: 3px;
+    transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+    cursor: pointer;
+}
+
+.btn-template:hover {
+    background-color: var(--color-brand-red-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -6px rgba(231, 35, 38, 0.45);
+}
+
+.btn-template:active {
+    transform: translateY(0);
+}
+
+.btn-outline-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    background-color: transparent;
+    color: #FFFFFF;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1;
+    padding: 0.95rem 2.25rem;
+    border-radius: 3px;
+    transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.btn-outline-light:hover {
+    border-color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+}
+
+/* Hero entrance animation (runs once on load, never hides content if JS is off) */
+@keyframes heroEnter {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-enter {
+    animation: heroEnter 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-enter-delay {
+    animation: heroEnter 750ms 140ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-enter-delay-2 {
+    animation: heroEnter 750ms 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Service full-bleed photo tile zoom */
+.service-tile img {
+    transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-tile:hover img {
+    transform: scale(1.045);
+}
+
+.service-tile .discover-line::after {
+    content: '';
+    display: block;
+    width: 2.25rem;
+    height: 2px;
+    background-color: var(--color-brand-red);
+    margin-top: 0.35rem;
+    transition: width 240ms ease;
+}
+
+.service-tile:hover .discover-line::after {
+    width: 4.5rem;
+}
